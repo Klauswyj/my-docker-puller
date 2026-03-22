@@ -1,0 +1,18 @@
+name: Download Docker Image
+on: workflow_dispatch  # 允许你手动点击运行
+
+jobs:
+  save-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull Image
+        run: docker pull alpine/openclaw:latest
+      
+      - name: Save to Tar
+        run: docker save -o openclaw.tar alpine/openclaw:latest
+      
+      - name: Upload to Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: openclaw-image-package
+          path: openclaw.tar
